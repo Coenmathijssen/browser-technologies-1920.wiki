@@ -7,6 +7,7 @@ Alles werkt naar behoren. Javascript kan volledig functioneren. Flex-box werkt h
 ### Safari v7, macOS 10.9
 <img width="677" alt="Screenshot 2020-03-31 at 21 03 14" src="https://user-images.githubusercontent.com/43337909/78067563-3d10f980-7397-11ea-90ca-183c3ac4eb29.png">
 Bij deze versie van safari werkt flex-box wel, maar heel veel properties ervan niet. Daarom heb ik bij Safari (en IE11) besloten een fallback te maken. Wanneer properties van flex niet bestaan, zet ik de labels en inputs op display: block;. Dat doe ik als volgt:
+
 ```css
 main div section.choose .fieldsets fieldset div.options div {
   display: block;
@@ -23,6 +24,7 @@ main div section.choose .fieldsets fieldset div.options div {
 ```
 
 Zo zorg ik ervoor dat wanneer een noodzakelijke flex property niet bestaat, ik alles netjes onder elkaar zet met een display block en een width van 100%. Hierdoor ontstaat wel een tweede probleem. Namelijk dat de fieldsets meer ruimte nodig hebben, omdat de opties niet meer naast elkaar staan. Dit heb ik dan weer als volgt opgelost:
+
 ```css
 div.fieldsets {
   position: relative;
@@ -42,6 +44,7 @@ Deze oplossing is trouwens ook van toepassing bij IE11.
 ### Internet explorer v11, Windows 8.1
 <img width="731" alt="Screenshot 2020-03-31 at 21 05 56" src="https://user-images.githubusercontent.com/43337909/78067885-c7595d80-7397-11ea-9985-2918de4a44b0.png">
 Ook hierbij werken de properties van flex-box niet meer. De fallback van display: block; is hierbij dus ook toegepast. Ook ontstond hierbij een bug dat de inputs niet meer klikbaar zijn. Deze staan 'normaal' als volgt: 
+
 ```css
 main div section.choose .fieldsets fieldset div.options input[type=radio] {
   opacity: 0;
@@ -53,6 +56,7 @@ input[type="radio"]#red:checked + label {
   color: $white;
 }
 ```
+
 Dit zorgt ervoor dat het hele label een border krijgt bij een klik. Bij IE11 werkt dit helaas niet. Deze browser heeft de input nodig om op te klikken. Daarom heb ik gekeken of er een @supports die dit op zou kunnen vangen. Ik kwam erachter dat position: sticky; hier perfect voor werkt. Dit support IE11 namelijk net niet. Dus kwam ik op de volgende fallback:
 ```css
 main div section.choose .fieldsets fieldset div.options input[type=radio] {
