@@ -1,7 +1,7 @@
 # 1. Kleuren
 Ik heb voor het gehele design gekozen voor een zwartwit kleurenpalet. Alleen de radio buttons met betrekking hebben een kleur. Deze komt echter pas wanneer je het hebt aangeklikt, waardoor er nooit een probleem zal ontstaan. Daarnaast heb ik gekozen voor kleuren met een goed contrast. Dit is allemaal goed zichtbaar met een kleurenblind test.
 
-# 2. Afbeeldingen uit.
+# 2. Afbeeldingen uit
 Al mijn afbeeldingen zijn svg's. Deze worden dus in de HTML geladen en kunnen nooit voor een probleem zorgen. Als ze op één of andere manier toch niet laden, heb ik er een alt-text voor neergezet.
 
 # 3. Geen muis
